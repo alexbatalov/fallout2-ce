@@ -28,6 +28,7 @@ bool keyboardDeviceUnacquire();
 bool keyboardDeviceReset();
 bool keyboardDeviceGetData(KeyboardData* keyboardData);
 bool mouseDeviceInit();
+void mouseDeviceSetCaptured(bool captured);
 void mouseDeviceFree();
 bool keyboardDeviceInit();
 void keyboardDeviceFree();
