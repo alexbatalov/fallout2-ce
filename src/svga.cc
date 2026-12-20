@@ -178,7 +178,13 @@ int _GNW95_init_window(int width, int height, bool fullscreen, int scale)
         Uint32 windowFlags = SDL_WINDOW_OPENGL | SDL_WINDOW_ALLOW_HIGHDPI;
 
         if (fullscreen) {
-            windowFlags |= SDL_WINDOW_FULLSCREEN;
+            // CE: Use borderless fullscreen (desktop resolution) instead of
+            // exclusive fullscreen with a video mode switch. The game is
+            // scaled with `SDL_RenderSetLogicalSize` anyway, and exclusive
+            // mode captures the display, which breaks app switching (Cmd-Tab
+            // on macOS, Alt-Tab elsewhere) and the aspect ratio when there is
+            // no matching display mode.
+            windowFlags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
         }
 
         gSdlWindow = SDL_CreateWindow(gProgramWindowTitle, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, width * scale, height * scale, windowFlags);

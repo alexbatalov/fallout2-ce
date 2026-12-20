@@ -96,6 +96,16 @@ bool mouseDeviceInit()
     return SDL_SetRelativeMouseMode(SDL_TRUE) == 0;
 }
 
+// CE: Release the mouse while the game window is inactive, so the system
+// cursor is usable in other apps, and take it back when the window is focused
+// again. Motion accumulated in between is discarded, so the in-game cursor
+// does not jump.
+void mouseDeviceSetCaptured(bool captured)
+{
+    SDL_SetRelativeMouseMode(captured ? SDL_TRUE : SDL_FALSE);
+    SDL_GetRelativeMouseState(nullptr, nullptr);
+}
+
 // 0x4E078C
 void mouseDeviceFree()
 {
